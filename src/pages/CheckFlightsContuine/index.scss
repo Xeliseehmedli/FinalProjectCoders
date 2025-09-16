@@ -1,0 +1,104 @@
+.destinations-section {
+  width: 100%;
+  .destinations-list {
+    display: flex;
+    justify-content: space-evenly;
+    width: 100%;
+
+    .destination-region {
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+
+      .region-name {
+        font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+        font-size: 12px;
+        color: #231f20;
+      }
+
+      .city-name {
+        font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+        font-size: 12px;
+        color: #bebebe;
+      }
+    }
+  }
+  .destinations-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 80px 160px;
+    .info-title {
+      font-family: "acumin-pro", sans-serif;
+      font-weight: 700;
+      font-size: 42px;
+      line-height: 100%;
+    }
+    .info-sub {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      .info-text {
+        font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+        font-size: 12px;
+        color: #bebebe;
+      }
+      .info-place {
+        font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+        font-size: 12px;
+        color: #231f20;
+        text-align: right;
+      }
+    }
+  }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .destinations-list {
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    .destination-region {
+      min-width: 45%;
+      gap: 10px;
+
+      .region-name {
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .city-name {
+        font-size: 10px;
+        text-align: center;
+      }
+    }
+  }
+
+  .destinations-info {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    gap: 25px;
+
+    .info-sub {
+      display: flex;
+      flex-direction: column !important;
+      gap: 10px !important;
+      justify-content: center !important;
+      align-items: center !important;
+      .info-text {
+        font-size: 10px;
+      }
+
+      .info-place {
+        font-size: 12px;
+        text-align: center;
+      }
+    }
+  }
+}

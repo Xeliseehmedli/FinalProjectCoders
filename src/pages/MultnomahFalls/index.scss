@@ -1,0 +1,217 @@
+.multnomah-section {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  .multnomah-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+  }
+
+  .falls-left {
+    flex: 1;
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    .falls-img {
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .video-link {
+      position: absolute;
+      top: 87%;
+      left: 8%;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: white;
+      gap: 10px;
+
+      .video-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 40px;
+        background-color: red;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        img {
+          width: 20px;
+          height: 16px;
+        }
+      }
+
+      .watch-text {
+        font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 100%;
+      }
+    }
+  }
+
+  .falls-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 100px 40px;
+    gap: 40px;
+    .multnomah-info {
+      display: flex;
+      gap: 30px;
+      .multnomah-texts {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        .multnomah-title {
+          font-family: "acumin-pro", sans-serif;
+          font-size: 42px;
+          font-weight: 700;
+          line-height: 100%;
+          line-height: 50px;
+        }
+        .multnomah-description {
+          font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+          font-size: 17px;
+          line-height: 24px;
+          color: #a4a4a4;
+        }
+        .multnomah-location {
+          font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+          font-size: 16px;
+          line-height: 100%;
+          color: #a4a4a4;
+          padding-top: 40px;
+        }
+      }
+      .multnomah-icon {
+        cursor: pointer;
+        margin-left: auto;
+        position: relative;
+        z-index: 10;
+        cursor: pointer;
+      }
+    }
+
+    .multnomah-features {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 30px 0px;
+      .multnomah-button {
+        border-radius: 10px;
+        width: 80px;
+        height: 20px;
+        font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+        font-weight: bold;
+        color: white;
+        background-color: black;
+        border: none;
+        margin-bottom: 20px;
+        font-size: 12px;
+      }
+
+      .feature-group {
+        display: flex;
+        align-items: center;
+        gap: 85px;
+      }
+
+      .feature-text {
+        font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+        line-height: 100%;
+        color: #bebebe;
+        font-size: 13px;
+        font-weight: 600;
+      }
+    }
+    .flight-info {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      margin-top: 25px;
+      .flight-icon {
+        img {
+          width: 30px;
+          height: 30px;
+        }
+      }
+      .flight-airline {
+        font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+        color: #bebebe;
+      }
+      .flight-label,
+      .flight-date,
+      .flight-time {
+        font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+        font-weight: 600;
+      }
+    }
+    .price-info {
+      margin-top: -20px;
+      .price-label {
+        font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+        color: #bebebe;
+        font-weight: 600;
+        font-size: 10px;
+      }
+      .price-amount {
+        font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+        font-size: 20px;
+        font-weight: 600;
+      }
+    }
+    .ticket-info {
+      .ticket-text {
+        font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+        color: #bebebe;
+        font-size: 12px;
+      }
+    }
+    .favorite {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+
+      .ticket-btn {
+        border: 2px solid #cb0202;
+        color: #cb0202;
+        background-color: white;
+        font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+        width: 150px;
+        height: 34px;
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      .favorite-action {
+        display: flex;
+        gap: 10px;
+        margin-left: 60%;
+        align-items: center;
+        .favorite-text {
+          font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+          color: #bebebe;
+          font-size: 12px;
+        }
+        .favorite-icon {
+          width: 30px;
+          height: 30px;
+          cursor: pointer;
+          transition: filter 0.3s ease;
+
+          &.liked {
+            filter: red;
+          }
+        }
+      }
+    }
+  }
+}

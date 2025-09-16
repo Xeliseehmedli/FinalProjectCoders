@@ -1,0 +1,277 @@
+.hotels-section {
+  padding-top: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 50px;
+
+  .hotel-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 100px;
+
+    .hotel-description {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-top: -150px;
+      gap: 40px;
+
+      .hotel-title {
+        font-family: "acumin-pro", sans-serif;
+        font-weight: 700;
+        font-size: 42px;
+        line-height: 100%;
+      }
+
+      .hotel-text {
+        font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+        font-size: 16px;
+        line-height: 24px;
+        color: #a4a4a4;
+      }
+
+      .hotel-description-content {
+        display: flex;
+        flex-direction: column;
+        margin-top: 80px;
+        gap: 40px;
+        .hotel-title-suit {
+          font-family: "acumin-pro", sans-serif;
+          font-weight: 700;
+          font-size: 24px;
+        }
+
+        .hotel-text {
+          font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+          font-size: 16px;
+          line-height: 24px;
+          color: #a4a4a4;
+        }
+      }
+
+      
+
+      .hotel-description-action {
+        position: relative;
+        top: 50px;
+        .hotel-learn-btn {
+          border: none;
+          background-color: #cb0202;
+          color: white;
+          padding: 10px 20px;
+          font-size: 14px;
+          cursor: pointer;
+          transition: background-color 0.3s ease;
+
+          &:hover {
+            background-color: #a00000;
+          }
+        }
+      }
+    }
+
+    .hotel-card {
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+
+      .hotel-info {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px;
+
+        .hotel-details {
+          display: flex;
+          flex-direction: column;
+          gap: 5px;
+
+          .hotel-name {
+            font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+            font-size: 13px;
+            line-height: 100%;
+          }
+
+          .hotel-location {
+            font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+            font-size: 10px;
+            line-height: 100%;
+            color: #bebebe;
+          }
+        }
+
+        .hotel-rating {
+          border-radius: 4px;
+          background-color: #f0f0f0;
+          font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+          font-size: 12px;
+          line-height: 100%;
+          color: #231f20;
+          padding: 7px;
+        }
+      }
+
+      .hotel-includes {
+        padding: 10px;
+
+        .includes-btn {
+          border-radius: 10px;
+          width: 80px;
+          height: 20px;
+          font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+          font-weight: bold;
+          color: white;
+          background-color: black;
+          border: none;
+          margin-bottom: 10px;
+          font-size: 12px;
+        }
+
+        .includes-list {
+          display: flex;
+          gap: 9px;
+
+          .include-item {
+            font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+            font-size: 12px;
+            color: #bebebe;
+          }
+        }
+      }
+
+      .hotel-price-favorite {
+        display: flex;
+        padding: 10px;
+        align-items: center;
+        justify-content: space-between;
+
+        .hotel-price {
+          .price-label {
+            font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+            font-size: 10px;
+            color: #bebebe;
+            font-weight: bold;
+          }
+
+          .price-value {
+            font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+            font-size: 20px;
+          }
+        }
+
+        .hotel-favorite {
+          .favorite-icon {
+            width: 20px;
+            height: 20px;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+
+            &.liked {
+              transform: scale(1.05);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .hotel-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hotel-card {
+    .hotel-image img {
+      height: 200px;
+    }
+
+    .hotel-info {
+      flex-direction: column;
+      gap: 5px;
+
+      .hotel-details {
+        .hotel-name {
+          font-size: 16px;
+        }
+        .hotel-location {
+          font-size: 12px;
+        }
+      }
+
+      .hotel-rating h3 {
+        font-size: 14px;
+      }
+    }
+
+    .hotel-includes {
+      flex-direction: column;
+      gap: 5px;
+
+      .includes-btn {
+        font-size: 10px;
+      }
+
+      .includes-list {
+        gap: 5px;
+
+        .include-item {
+          font-size: 10px;
+        }
+      }
+    }
+
+    .hotel-price-favorite {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+
+      .hotel-price {
+        .price-label {
+          font-size: 10px;
+        }
+        .price-value {
+          font-size: 14px;
+        }
+      }
+
+      .hotel-favorite img {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+
+  .hotel-description {
+    padding: 10px;
+    text-align: center;
+   
+    .hotel-title,
+    .hotel-title-suit {
+      font-size: 16px;
+      margin-top: 100px;
+      text-align: center;
+    }
+
+    .hotel-text {
+      font-size: 12px;
+        // white-space: nowrap;
+    }
+.hotel-description-action{
+   display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+      margin: 0 auto !important;
+ .hotel-learn-btn {
+     
+    }
+}
+   
+  }
+}
