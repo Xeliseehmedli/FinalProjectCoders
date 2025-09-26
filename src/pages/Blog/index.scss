@@ -1,0 +1,113 @@
+.main-container {
+  .destinations-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    .destinations-row {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .destination-card {
+      position: relative;
+      width: 280px;
+      height: 165px;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.3);
+        transition: opacity 0.3s ease;
+      }
+
+      .destination-name {
+        position: absolute;
+        bottom: 80px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #fff;
+        font-family: "Poppins", sans-serif;
+        font-size: 22px;
+        font-weight: 600;
+        z-index: 2;
+        text-decoration: none;
+      }
+
+      &:hover {
+        img {
+          transform: scale(1.1);
+        }
+        &::after {
+          opacity: 0;
+        }
+      }
+    }
+  }
+  .feedback-section-container {
+    padding: 50px 0px;
+
+    .feedback-section {
+      background-color: #eafaf7;
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      display: flex;
+      gap: 20px;
+      p {
+        font-size: 20px;
+        font-family: "Poppins", sans-serif;
+      }
+      .feedback-button {
+        width: 35px;
+        height: 35px;
+        padding: 5px;
+        cursor: pointer;
+      }
+      .dislike-feedback {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        .feedback-input {
+          margin-top: 10px;
+          padding: 10px;
+          border: 1px solid #ccc;
+          border-radius: 5px;
+          font-size: 1rem;
+
+          &::placeholder {
+            color: #999;
+          }
+        }
+        .button {
+          padding: 10px;
+          border-radius: 15px;
+          border: none;
+          background-color: #008967;
+          color: white;
+          font-size: 17px;
+          font-family: "Poppins", sans-serif;
+          cursor: pointer;
+          width: 100px;
+        }
+      }
+    }
+  }
+}

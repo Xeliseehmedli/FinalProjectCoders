@@ -1,15 +1,23 @@
-import React from "react";
+import "./MainLayout.scss";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Outlet } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import { Outlet } from "react-router-dom";
+import { LikesProvider } from "../contexts/LikesContext";
 
 const MainLayout = () => {
   return (
-    <>
-      <Header />
-      <Outlet/>
-      <Footer />
-    </>
+    <LikesProvider>
+      <div className="main-layout">
+        <Header />
+        <div className="content-layout">
+          <div className="main-content">
+            <Outlet />
+          </div>
+        </div>
+        <Footer />
+      </div>
+    </LikesProvider>
   );
 };
 

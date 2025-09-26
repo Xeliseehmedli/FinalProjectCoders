@@ -13,7 +13,6 @@ export default function Discover() {
 
   return (
     <section id="discover" className="discover-section">
-      {/* Discover content */}
       <div className={`discover-image ${showFalls ? "hide" : ""}`}>
         <img src={discover} alt="Discover" className="bg-img" />
         <div className="discover-content">
@@ -41,12 +40,13 @@ export default function Discover() {
           </div>
         </div>
       </div>
-
-      {/* Multnomah Falls */}
-    <div className={`multnomah-falls-container ${showFalls ? "slide-in" : "slide-out"}`}>
-  <MultnomahFalls onBack={handleBack} />
-</div>
-
+      <div
+        className={`multnomah-falls-container ${
+          showFalls ? "slide-in" : "slide-out"
+        }`}
+      >
+        <MultnomahFalls onBack={handleBack} />
+      </div>
     </section>
   );
 }

@@ -3,11 +3,17 @@
   width: 100%;
   height: 100vh;
   overflow: hidden;
+
   .register-left {
     flex: 1;
-    position: relative;
+
+    height: 100vh;
     .register-image {
       width: 100%;
+      height: 100%;
+      img {
+        height: 100%;
+      }
     }
     .register-text {
       position: absolute;
@@ -107,6 +113,7 @@
         margin-top: 40px;
         flex-direction: column;
         gap: 30px;
+
         .fullname,
         .email,
         .password,
@@ -115,24 +122,29 @@
           height: 44px;
           border: 3px solid #a4a4a4;
           border-radius: 7px;
+          padding-left: 12px; 
+          padding-right: 12px; 
+          font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+          font-size: 15px;
+
           &::placeholder {
             color: #a4a4a4;
-            font-weight: bold;
-            font-family: "Neue Haas Grotesk Display Pro", sans-serif;
-            font-size: 15px;
-            padding: 10px;
+            padding-left: 0; // artıq padding input-un özü ilə verilir
+            padding-right: 0;
           }
         }
+
         .terms {
           font-family: "Neue Haas Grotesk Display Pro", sans-serif;
           font-size: 20px;
         }
+
         input[type="checkbox"] {
           transform: scale(1.5);
-
           cursor: pointer;
         }
       }
+
       .login-options {
         display: flex;
 
@@ -179,10 +191,7 @@
 
       .register-image img {
         width: 100%;
-        height: 250px;
-        object-fit: cover;
       }
-
       .register-text {
         top: 20%;
         left: 50%;
@@ -194,6 +203,33 @@
     .register-right {
       width: 100%;
       flex: none;
+      .register-top {
+        padding-top: 70px;
+        display: flex;
+        flex-direction: column;
+      }
+      .register-box {
+        .box-text {
+          white-space: nowrap;
+        }
+        .social-login {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding: 30px 7px;
+        }
+        .register-form {
+          .fullname,
+          .email,
+          .password,
+          .confirm-password {
+            width: 220px;
+          }
+          .register-btn {
+            width: 238px;
+          }
+        }
+      }
     }
   }
 }

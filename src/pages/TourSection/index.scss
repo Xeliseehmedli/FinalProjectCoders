@@ -1,0 +1,74 @@
+.tours-section {
+  padding: 80px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  .tours-wrapper,
+  .tours-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    margin-bottom: 80px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  .tours-container {
+    .tours-intro {
+      order: 2;
+       .hotel-description-action {
+        position: relative;
+        top: 50px;
+        .hotel-learn-btn {
+          border: none;
+          background-color: #cb0202;
+          color: white;
+          padding: 10px 20px;
+          font-size: 14px;
+          cursor: pointer;
+          transition: background-color 0.3s ease;
+
+          &:hover {
+            background-color: #a00000;
+          }
+        }
+      }
+    }
+  }
+
+  .tours-intro {
+    .tours-title {
+      font-size: 48px;
+      font-weight: bold;
+      color: #1a365d;
+      margin: 0 0 24px 0;
+      line-height: 1.2;
+    }
+
+    .tours-description {
+      color: #718096;
+      line-height: 1.6;
+      font-size: 16px;
+      margin: 0;
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 40px 16px;
+
+    .tours-wrapper,
+    .tours-container {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      text-align: center;
+    }
+
+    .tours-intro {
+      .tours-title {
+        font-size: 36px;
+      }
+    }
+  }
+}

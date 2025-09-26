@@ -9,7 +9,6 @@ import { useState } from "react";
 
 export default function MultnomahFalls({ onBack }) {
   const [liked, setLiked] = useState(false);
-
   return (
     <div className="multnomah-section">
       <div className="multnomah-container">

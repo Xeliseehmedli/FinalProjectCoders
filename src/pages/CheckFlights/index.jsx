@@ -1,129 +1,89 @@
-import "./index.scss";
+import { useContext } from "react";
+import CheckCard from "../CheckCard";
+import Cart from "../Cart";
 import banthai1 from "../../assets/banthai1.png";
 import banthai2 from "../../assets/banthai2.png";
-import heart from "../../assets/heart.svg";
-import heartred from "../../assets/heart.png";
-import { useState } from "react";
-import CheckFlightsContuine from "../CheckFlightsContuine";
-export default function CheckFlights() {
-  const [liked1, setLiked1] = useState(false);
-  const [liked2, setLiked2] = useState(false);
+import { LikesContext } from "../../contexts/LikesContext";
+// import CheckFlightsContuine from "../Blog";
+
+const tours = [
+  {
+    id: "1",
+    name: "Ban Thai",
+    location: "Silom Soi 4, Bangkok",
+    price: 300,
+    image: banthai1,
+  },
+  {
+    id: "2",
+    name: "Ban Thai",
+    location: "Silom Soi 4, Bangkok",
+    price: 300,
+    image: banthai2,
+  },
+];
+
+export default function ToursSection() {
+  const { like, setLike } = useContext(LikesContext);
+
+  const handleFavoriteChange = (tourId) => {
+    const tour = tours.find((t) => t.id === tourId);
+    if (!tour) return;
+
+    setLike((prev) =>
+      prev.some((item) => item.id === tourId)
+        ? prev.filter((item) => item.id !== tourId)
+        : [...prev, tour]
+    );
+  };
+
   return (
-    <section id="check-flights" className="hotels-section">
-      <div className="hotel-block">
-        <div className="hotel-description">
-          <p className="hotel-title">
-            We did the hardwork, <br /> you just be picky
-          </p>
-          <p className="hotel-text">
+    <section id="check-flights" className="tours-section">
+      <Cart />
+
+      <div className="tours-wrapper">
+        <div className="tours-intro">
+          <h2 className="tours-title">
+            Hand picked tours <br />
+            for your
+          </h2>
+          <p className="tours-description">
             Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam{" "}
-            <br />
             nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam{" "}
-            <br />
-            erat, sed diam voluptua. At vero eos et
+            erat, sed diam voluptua. At vero eos et.
           </p>
         </div>
 
-        <div className="hotel-card">
-          <div className="hotel-image">
-            <img src={banthai1} alt="hotel" />
-          </div>
+        <CheckCard
+          tour={tours[0]}
+          onFavoriteChange={handleFavoriteChange}
+          isFavorite={like.some((item) => item.id === tours[0].id)}
+        />
+      </div>
 
-          <div className="hotel-info">
-            <div className="hotel-details">
-              <h3 className="hotel-name">Ban Thai</h3>
-              <p className="hotel-location">Silom Soi 4, Bangkok</p>
-            </div>
-            <div className="hotel-rating">
-              <h3>4.6</h3>
-            </div>
-          </div>
+      <div className="tours-container">
+        <CheckCard
+          tour={tours[1]}
+          onFavoriteChange={handleFavoriteChange}
+          isFavorite={like.some((item) => item.id === tours[1].id)}
+        />
 
-          <div className="hotel-includes">
-            <button className="includes-btn">Included</button>
-            <div className="includes-list">
-              <p className="include-item">Free Wifi</p>
-              <p className="include-item">Swimming Pool</p>
-            </div>
-          </div>
-
-          <div className="hotel-price-favorite">
-            <div className="hotel-price">
-              <p className="price-label">As low as</p>
-              <p className="price-value">$300</p>
-            </div>
-            <div className="hotel-favorite">
-              <img
-                src={liked1 ? heartred : heart}
-                onClick={() => setLiked1(!liked1)}
-                alt="Favorite"
-                className={`favorite-icon ${liked1 ? "liked" : ""}`}
-              />
-            </div>
+        <div className="tours-intro">
+          <h2 className="tours-title">
+            Choose what suits <br />
+            you the most.
+          </h2>
+          <p className="tours-description">
+            Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam{" "}
+            nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam{" "}
+            erat, sed diam voluptua. At vero eos et.
+          </p>
+          <div className="hotel-description-action">
+            <button className="hotel-learn-btn">Learn more</button>
           </div>
         </div>
       </div>
-
-      <div className="hotel-block">
-        <div className="hotel-card">
-          <div className="hotel-image">
-            <img src={banthai2} alt="hotel" />
-          </div>
-
-          <div className="hotel-info">
-            <div className="hotel-details">
-              <h3 className="hotel-name">Ban Thai</h3>
-              <p className="hotel-location">Silom Soi 4, Bangkok</p>
-            </div>
-            <div className="hotel-rating">
-              <h3>4.6</h3>
-            </div>
-          </div>
-
-          <div className="hotel-includes">
-            <button className="includes-btn">Included</button>
-            <div className="includes-list">
-              <p className="include-item">Free Wifi</p>
-              <p className="include-item">Swimming Pool</p>
-            </div>
-          </div>
-
-          <div className="hotel-price-favorite">
-            <div className="hotel-price">
-              <p className="price-label">As low as</p>
-              <p className="price-value">$300</p>
-            </div>
-            <div className="hotel-favorite">
-              <img
-                src={liked2 ? heartred : heart}
-                onClick={() => setLiked2(!liked2)}
-                alt="Favorite"
-                className={`favorite-icon ${liked2 ? "liked" : ""}`}
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="hotel-description">
-  <div className="hotel-description-content">
-    <p className="hotel-title-suit">
-      Choose what suits <br />
-      you the most.
-    </p>
-    <p className="hotel-text">
-      Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam <br />
-      nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam <br />
-      erat, sed diam voluptua. At vero eos et
-    </p>
-  </div>
-
-  <div className="hotel-description-action">
-    <button className="hotel-learn-btn">Learn more</button>
-  </div>
-</div>
-
-      </div>
-       <CheckFlightsContuine />
+      {/* <CheckFlightsContuine /> */}
     </section>
   );
 }

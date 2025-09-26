@@ -1,13 +1,17 @@
 .login-page {
   display: flex;
-  width: 100%;
-  height: 100vh;
+  max-height: 100vh;
   overflow: hidden;
+
   .login-left {
     flex: 1;
-    position: relative;
     .login-image {
       width: 100%;
+      height: 100vh;
+      img {
+        height: 100%;
+        width: 53vw;
+      }
     }
     .login-text {
       position: absolute;
@@ -28,8 +32,9 @@
     }
   }
   .login-right {
-    flex: 1;
-    padding: 35px 70px;
+    // flex: 1;
+
+    padding: 0px 70px;
     .login-top {
       display: flex;
       align-items: center;
@@ -113,12 +118,14 @@
           height: 44px;
           border: 3px solid #a4a4a4;
           border-radius: 7px;
+           padding-left: 12px;
+            padding-right: 12px;
           &::placeholder {
             color: #a4a4a4;
-            font-weight: bold;
             font-family: "Neue Haas Grotesk Display Pro", sans-serif;
             font-size: 15px;
-            padding: 10px;
+            padding: 6px;
+           
           }
         }
       }
@@ -154,6 +161,69 @@
         transition: transform 0.2s ease;
         &:hover {
           transform: scale(1.02);
+        }
+      }
+    }
+  }
+}
+@media (max-width: 430px) {
+  .login-page {
+    flex-direction: column;
+
+    .login-left {
+      width: 100%;
+      height: 90vh;
+      flex: none;
+
+      .register-image img {
+        width: 100px;
+        height: 100vh;
+      }
+      .login-text {
+        top: 20%;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
+    .login-right {
+      width: 100%;
+      flex: none;
+      height: auto;
+      .login-top {
+        padding-top: 70px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      .login-box {
+        .box-text {
+          white-space: nowrap;
+        }
+        .social-login {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding: 30px 7px;
+        }
+
+        .login-form {
+          .fullname,
+          .email,
+          .password,
+          .confirm-password {
+            width: 220px;
+          }
+          .login-btn {
+            width: 238px;
+          }
+          .login-options {
+            white-space: nowrap;
+          }
         }
       }
     }

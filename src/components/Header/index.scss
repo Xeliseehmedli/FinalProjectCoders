@@ -1,78 +1,75 @@
 .header {
- position: fixed;
+  position: fixed;
   top: 0;
   width: 100%;
   padding: 20px 40px;
-  background: transparent; // səhifənin yuxarısında şəffaf olsun
-  transition: background 0.3s ease, box-shadow 0.3s ease;
-  z-index: 1000; // həmişə üstdə olsun
+  background: transparent;
+  transition: 0.3s ease, box-shadow 0.3s ease;
+  z-index: 1000;
 }
 
 .header.scrolled {
-  background: black;
-height: 17vh;
+  background: #172548;
+  height: 17vh;
 }
 
-  
+.header-container {
+  padding: 40px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
+  .nav-left {
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 140px;
+      cursor: pointer;
 
-
-  .header-container {
-    padding: 40px 80px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    .nav-left {
-      .nav-list {
-        display: flex;
-        align-items: center;
-        gap: 140px;
-        cursor: pointer;
-
-        li {
-          list-style: none;
-        }
-        li a {
-          text-decoration: none;
-          color: white;
-
-          list-style: none;
-          font-family: "Neue Haas Grotesk Display Pro", sans-serif;
-        }
-        .nav-item-title {
-          color: white;
-          font-family: "acumin-pro", sans-serif;
-          font-size: 22px !important;
-          font-weight: 700;
-          list-style: none;
-        }
+      li {
+        list-style: none;
       }
-    }
+      li a {
+        text-decoration: none;
+        color: white;
 
-    .nav-right {
-      .nav-list {
-        display: flex;
-        gap: 50px;
-        li {
-          list-style: none;
-        }
-        li a {
-          text-decoration: none;
-          color: white;
-          list-style: none;
-          font-family: "Neue Haas Grotesk Display Pro", sans-serif;
-          cursor: pointer;
-        }
-        .nav-item {
-          color: white;
-          font-size: 15px;
-          font-weight: 600;
-          list-style: none;
-        }
+        list-style: none;
+        font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+      }
+      .nav-item-title {
+        color: white;
+        font-family: "acumin-pro", sans-serif;
+        font-size: 22px !important;
+        font-weight: 700;
+        list-style: none;
       }
     }
   }
+
+  .nav-right {
+    .nav-list {
+      display: flex;
+      gap: 50px;
+
+      li {
+        list-style: none;
+      }
+      li a {
+        text-decoration: none;
+        color: white;
+        list-style: none;
+        font-family: "Neue Haas Grotesk Display Pro", sans-serif;
+        cursor: pointer;
+      }
+      .nav-item {
+        color: white;
+        font-size: 15px;
+        font-weight: 600;
+        list-style: none;
+      }
+    }
+  }
+}
 
 html {
   scroll-behavior: smooth;
@@ -114,7 +111,7 @@ html {
   span {
     width: 25px;
     height: 3px;
-    background: #333;
+    background: gray;
     transition: 0.3s;
   }
 
@@ -129,15 +126,14 @@ html {
   }
 }
 
-
 .mobile-menu {
   position: fixed;
   top: 0;
-  left: 0;            
-  width: 100%;       
+  left: 0;
+  width: 100%;
   height: 100vh;
   background: #3c8590;
-  transform: translateX(-100%);  
+  transform: translateX(-100%);
   transition: transform 0.3s ease;
   z-index: 1000;
   display: flex;
@@ -146,7 +142,7 @@ html {
 }
 
 .mobile-menu.show {
-  transform: translateX(0); 
+  transform: translateX(0);
 }
 
 .mobile-list {
@@ -172,8 +168,11 @@ html {
 }
 
 @media (max-width: 768px) {
-  .burger {
-    display: flex;
+  .header-container {
+    padding: 20px 5px;
+    .burger {
+      display: flex;
+    }
   }
 
   .nav-left,
